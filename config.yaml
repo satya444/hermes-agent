@@ -7,6 +7,8 @@ fallback_providers: []
 credential_pool_strategies: {}
 toolsets:
 - hermes-cli
+platform_toolsets:
+  telegram: [hermes-telegram]
 agent:
   max_turns: 90
   gateway_timeout: 1800
@@ -172,6 +174,8 @@ display:
   streaming: false
   final_response_markdown: strip
   inline_diffs: true
+  tool_progress: compact
+  interim_assistant_messages: true
   show_cost: false
   skin: default
   tui_status_indicator: kaomoji
