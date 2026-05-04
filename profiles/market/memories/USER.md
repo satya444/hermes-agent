@@ -1,0 +1,1 @@
+User prefers macro-aware daily market briefings with explicit energy and defense sector focus, and wants raw intelligence rather than stock recommendations.

@@ -1,0 +1,1 @@
+User prefers Telegram-style financial market briefings with exactly 10 picks, explicit stop losses, hold durations, targets, and preserved risk warnings.

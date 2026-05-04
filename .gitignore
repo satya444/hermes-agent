@@ -1,0 +1,60 @@
+# credentials and secrets
+.env
+auth.json
+auth.lock
+
+# runtime state and caches
+gateway_state.json
+gateway.lock
+gateway.pid
+context_length_cache.yaml
+models_dev_cache.json
+ollama_cloud_models_cache.json
+.skills_prompt_snapshot.json
+.tailscale_state/
+.fuse_hidden*
+
+# databases
+*.db
+*.db-shm
+*.db-wal
+
+# logs and sessions
+logs/
+sessions/
+cache/
+sandboxes/
+response_store.db*
+state.db*
+
+# binaries
+bin/
+
+# python
+__pycache__/
+*.pyc
+
+# runtime data
+scripts/picks_history.json
+scripts/email_config.env
+profiles/master/.hermes_history
+
+# cron runtime
+cron/output/
+cron/.tick.lock
+profiles/*/cron/output/
+profiles/*/cron/.tick.lock
+
+# plugin runtime state
+plugins/*/state.json
+plugins/*/scan_checkpoint.json
+plugins/*/scan_snapshot.json
+
+# skills runtime state
+**/.bundled_manifest
+**/.curator_state
+**/.usage.json
+
+# hermes framework skills library (managed by hermes, not project-specific)
+skills/
+profiles/*/skills/

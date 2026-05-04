@@ -1,0 +1,32 @@
+{
+  "energy_nuclear": {
+    "label": "Nuclear/Clean Energy",
+    "tickers": [
+      { "ticker": "OKLO", "name": "Oklo Inc",            "note": "small modular reactor developer, pre-revenue, binary catalyst risk" },
+      { "ticker": "SMR",  "name": "NuScale Power",        "note": "small modular reactor, early commercial stage" },
+      { "ticker": "XE",   "name": "X-energy",             "note": "advanced reactor developer; note if not yet publicly listed" },
+      { "ticker": "NXE",  "name": "NexGen Energy",        "note": "uranium developer, Athabasca Basin, pre-production" },
+      { "ticker": "CEG",  "name": "Constellation Energy", "note": "largest US nuclear operator, long-term PPAs" },
+      { "ticker": "VST",  "name": "Vistra Corp",          "note": "power generation: nuclear + gas, data center power exposure" },
+      { "ticker": "TLN",  "name": "Talen Energy",         "note": "nuclear power + data center co-location strategy" },
+      { "ticker": "LEU",  "name": "Centrus Energy",       "note": "US uranium enrichment, strategic domestic supply" },
+      { "ticker": "BWXT", "name": "BWX Technologies",     "note": "nuclear components + defense nuclear programs" }
+    ]
+  },
+  "energy_broad": {
+    "label": "Broad Energy",
+    "tickers": [
+      { "ticker": "XLE", "name": "Energy Select Sector SPDR ETF", "note": "sector baseline and sentiment gauge" }
+    ]
+  },
+  "defense_etf": {
+    "label": "Defense ETF",
+    "tickers": [
+      { "ticker": "ITA", "name": "iShares U.S. Aerospace and Defense ETF", "note": "sector baseline; track top 3 holdings by weight each run" }
+    ]
+  },
+  "defense_single": {
+    "label": "Defense Singles",
+    "tickers": []
+  }
+}

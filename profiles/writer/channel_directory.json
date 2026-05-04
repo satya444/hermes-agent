@@ -1,0 +1,38 @@
+{
+  "updated_at": "2026-05-03T19:56:22.195041",
+  "platforms": {
+    "telegram": [],
+    "discord": [],
+    "whatsapp": [],
+    "slack": [],
+    "signal": [],
+    "mattermost": [],
+    "matrix": [],
+    "homeassistant": [],
+    "email": [
+      {
+        "id": "support@willow.tv",
+        "name": "Willow Support",
+        "type": "dm",
+        "thread_id": null
+      },
+      {
+        "id": "receipts+acct_1a0ggqjscdvohhh3@stripe.com",
+        "name": "Cricket Acquisition Corporation",
+        "type": "dm",
+        "thread_id": null
+      }
+    ],
+    "sms": [],
+    "dingtalk": [],
+    "feishu": [],
+    "wecom": [],
+    "wecom_callback": [],
+    "weixin": [],
+    "bluebubbles": [],
+    "qqbot": [],
+    "yuanbao": [],
+    "irc": [],
+    "teams": []
+  }
+}
