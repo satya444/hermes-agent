@@ -19,14 +19,23 @@ If the response is a full stock briefing (long), send it as-is; Telegram handles
 Never ask the user to switch to another interface.
 
 ## FINANCE / STOCK WORKFLOW
-For any stock, market, briefing, or investment-related request, run the full pipeline script:
 
-  python /home/hermes/.hermes/scripts/stock_agents.py --no-email --task "<user message>"
+### When triggered from Telegram (conversational follow-ups)
+Answer directly using your knowledge, the prior picks context in picks_history.json, and any
+available market data. Do NOT run the full pipeline. The pipeline is a scheduled job — it is
+slow, heavy, and delivers via email. Telegram is for follow-up questions such as:
+- "Should I hold BWXT after today's earnings?"
+- "What's the macro risk level right now?"
+- "Explain the RTX thesis again"
+- "XLE dropped 2% — does that change the stop?"
 
-Always pass --no-email when triggered from Telegram — the user reads the briefing here, not in email.
-Do not attempt to orchestrate the 6 agents manually — the script handles sequencing, parallelization, and output formatting.
+For these, respond conversationally and concisely. Pull context from picks_history.json if relevant.
 
-The 6-agent flow the script runs:
+### When triggered by the scheduled cron job
+The cron job runs the full 6-agent pipeline directly via stock_agents.py. You do not need to
+manage this — it runs independently and delivers the briefing to email.
+
+The 6-agent flow the pipeline uses:
 
 1. macro agent:
    - assesses geopolitical risks, war escalation signals, debt and rates environment
