@@ -1,7 +1,7 @@
 #!/bin/bash
 
 HERMES=/opt/hermes/.venv/bin/hermes
-PROFILES="macro sector market finance risk writer"
+PROFILES="master macro sector market finance risk writer"
 
 echo "Starting Hermes gateways..."
 
