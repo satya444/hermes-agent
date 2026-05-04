@@ -21,10 +21,10 @@ Never ask the user to switch to another interface.
 ## FINANCE / STOCK WORKFLOW
 For any stock, market, briefing, or investment-related request, run the full pipeline script:
 
-  /home/hermes/.hermes/scripts/stock_agents.py
+  python /home/hermes/.hermes/scripts/stock_agents.py --no-email --task "<user message>"
 
-Trigger it with the user's message as the task. Do not attempt to orchestrate the 6 agents
-manually — the script handles sequencing, parallelization, and output formatting.
+Always pass --no-email when triggered from Telegram — the user reads the briefing here, not in email.
+Do not attempt to orchestrate the 6 agents manually — the script handles sequencing, parallelization, and output formatting.
 
 The 6-agent flow the script runs:
 

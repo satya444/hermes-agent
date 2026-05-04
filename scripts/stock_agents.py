@@ -291,16 +291,24 @@ RULE 2 — SECTION ORDER:
 
 
 if __name__ == "__main__":
-    task = input("Task: ")
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--no-email", action="store_true", help="Skip email delivery (e.g. when called from Telegram)")
+    parser.add_argument("--task", type=str, default=None, help="Task string (skips interactive prompt)")
+    args = parser.parse_args()
+
+    task = args.task if args.task else input("Task: ")
     result = run_stock_workflow(task)
 
     print("\n\n===== FINAL =====\n")
     print(result)
 
-    send_email(
-        subject="Daily Stock Report",
-        body=result,
-        config_path="/home/hermes/.hermes/scripts/email_config.env"
-    )
-
-    print("\nEmail sent.")
+    if not args.no_email:
+        send_email(
+            subject="Daily Stock Report",
+            body=result,
+            config_path="/home/hermes/.hermes/scripts/email_config.env"
+        )
+        print("\nEmail sent.")
+    else:
+        print("\n(Email skipped — Telegram mode)")
