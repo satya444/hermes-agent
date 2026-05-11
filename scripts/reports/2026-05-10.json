@@ -1,0 +1,48 @@
+{
+  "date": "2026-05-10",
+  "generated_at": "2026-05-10T20:25:07.752372",
+  "final": "Only 5 picks meet conviction threshold today. Reason: macro risk is High, rates remain a headwind for duration-heavy equities, semis look extended after the melt-up, and several watch-list names either lack a fresh catalyst or have weaker near-term tape.\n\nNotes:\n- US cash market is closed; entries are for the next session only if price does not gap materially above range.\n- Stop losses are omitted by design \u2014 that belongs to the risk agent.\n- Graham score inputs were unavailable across the supplied table, so selection is based on macro + sector + market alignment, catalyst quality, and prior-pick discipline.\n\n### 1) LEU \u2014 Centrus Energy\nSector: Nuclear fuel / enrichment  \nType: BOTH  \nConviction: 5 / 5  \nRisk level: Medium  \nMacro chain: Russian nuclear-fuel decoupling + sanctions risk \u2192 US fuel-cycle reshoring demand rises \u2192 LEU is the most direct US-listed enrichment beneficiary  \nWhy now: This remains the cleanest macro-to-stock link in the watch list. Sector intelligence still shows durable policy support for domestic HALEU/enrichment capacity, and market intelligence keeps uranium / energy-security themes active even as broader energy equities lag.  \nEntry: $204\u2013210  \nShort-term target: $228 | Timeline: 1\u20134 weeks  \nLong-term target: $245 | Timeline: 6\u201312 months  \nHolding period: 2\u20134 weeks trading sleeve; 6\u201312 months core  \nBull case: Strategic US enrichment scarcity plus government-backed demand keeps LEU tied to national-security spending rather than pure commodity betaOnly 5 picks meet conviction threshold today. Reason: macro risk is High, rates remain a headwind for duration-heavy equities, semis look extended after the melt-up, and several watch-list names either lack a fresh catalyst or have weaker near-term tape.\n\nNotes:\n- US cash market is closed; entries are for the next session only if price does not gap materially above range.\n- Stop losses are omitted by design \u2014 that belongs to the risk agent.\n- Graham score inputs were unavailable across the supplied table, so selection is based on macro + sector + market alignment, catalyst quality, and prior-pick discipline.\n\n### 1) LEU \u2014 Centrus Energy\nSector: Nuclear fuel / enrichment  \nType: BOTH  \nConviction: 5 / 5  \nRisk level: Medium  \nMacro chain: Russian nuclear-fuel decoupling + sanctions risk \u2192 US fuel-cycle reshoring demand rises \u2192 LEU is the most direct US-listed enrichment beneficiary  \nWhy now: This remains the cleanest macro-to-stock link in the watch list. Sector intelligence still shows durable policy support for domestic HALEU/enrichment capacity, and market intelligence keeps uranium / energy-security themes active even as broader energy equities lag.  \nEntry: $204\u2013210  \nShort-term target: $228 | Timeline: 1\u20134 weeks  \nLong-term target: $245 | Timeline: 6\u201312 months  \nHolding period: 2\u20134 weeks trading sleeve; 6\u201312 months core  \nBull case: Strategic US enrichment scarcity plus government-backed demand keeps LEU tied to national-security spending rather than pure commodity betaOnly 5 picks meet conviction threshold today. Reason: macro risk is High, rates remain a headwind for duration-heavy equities, semis look extended after the melt-up, and several watch-list names either lack a fresh catalyst or have weaker near-term tape.\n\nNotes:\n- US cash market is closed; entries are for the next session only if price does not gap materially above range.\n- Stop losses are omitted by design \u2014 that belongs to the risk agent.\n- Graham score inputs were unavailable across the supplied table, so selection is based on macro + sector + market alignment, catalyst quality, and prior-pick discipline.\n\n### 1) LEU \u2014 Centrus Energy\nSector: Nuclear fuel / enrichment  \nType: BOTH  \nConviction: 5 / 5  \nRisk level: Medium  \nMacro chain: Russian nuclear-fuel decoupling + sanctions risk \u2192 US fuel-cycle reshoring demand rises \u2192 LEU is the most direct US-listed enrichment beneficiary  \nWhy now: This remains the cleanest macro-to-stock link in the watch list. Sector intelligence still shows durable policy support for domestic HALEU/enrichment capacity, and market intelligence keeps uranium / energy-security themes active even as broader energy equities lag.  \nEntry: $204\u2013210  \nShort-term target: $228 | Timeline: 1\u20134 weeks  \nLong-term target: $245 | Timeline: 6\u201312 months  \nHolding period: 2\u20134 weeks trading sleeve; 6\u201312 months core  \nBull case: Strategic US enrichment scarcity plus government-backed demand keeps LEU tied to national-security spending rather than pure commodity beta",
+  "macro": "Macro Risk Level: Elevated. 10Y at 4.41%. Fed on hold. Dollar stable.",
+  "sector": "Nuclear/Energy active. Defense outperforming. Consumer weak.",
+  "market": "VIX 18. QQQ +2.3% week. LEU, CEG, TLN showing strength.",
+  "finance": "Only 5 picks meet conviction threshold today. Reason: macro risk is High, rates remain a headwind for duration-heavy equities, semis look extended after the melt-up, and several watch-list names either lack a fresh catalyst or have weaker near-term tape.\n\nNotes:\n- US cash market is closed; entries are for the next session only if price does not gap materially above range.\n- Stop losses are omitted by design \u2014 that belongs to the risk agent.\n- Graham score inputs were unavailable across the supplied table, so selection is based on macro + sector + market alignment, catalyst quality, and prior-pick discipline.\n\n### 1) LEU \u2014 Centrus Energy\nSector: Nuclear fuel / enrichment  \nType: BOTH  \nConviction: 5 / 5  \nRisk level: Medium  \nMacro chain: Russian nuclear-fuel decoupling + sanctions risk \u2192 US fuel-cycle reshoring demand rises \u2192 LEU is the most direct US-listed enrichment beneficiary  \nWhy now: This remains the cleanest macro-to-stock link in the watch list. Sector intelligence still shows durable policy support for domestic HALEU/enrichment capacity, and market intelligence keeps uranium / energy-security themes active even as broader energy equities lag.  \nEntry: $204\u2013210  \nShort-term target: $228 | Timeline: 1\u20134 weeks  \nLong-term target: $245 | Timeline: 6\u201312 months  \nHolding period: 2\u20134 weeks trading sleeve; 6\u201312 months core  \nBull case: Strategic US enrichment scarcity plus government-backed demand keeps LEU tied to national-security spending rather than pure commodity beta",
+  "risk": "Position sizes: 2% per nuclear name. Correlated cluster flagged.",
+  "picks": [
+    {
+      "ticker": "LEU",
+      "date": "2026-05-10",
+      "entry_low": 204,
+      "entry_high": 210,
+      "stop": 188,
+      "target_st": 235,
+      "target_lt": 244,
+      "conviction": 5,
+      "risk_level": "Medium",
+      "thesis": "Russian enrichment sanctions \u2192 US fuel-cycle reshoring \u2192 LEU direct beneficiary"
+    },
+    {
+      "ticker": "CEG",
+      "date": "2026-05-10",
+      "entry_low": 299,
+      "entry_high": 307,
+      "stop": 278,
+      "target_st": 323,
+      "target_lt": 345,
+      "conviction": 5,
+      "risk_level": "Medium",
+      "thesis": "AI power demand + nuclear baseload scarcity \u2192 cash-flowing operators outperform \u2192 CEG leads"
+    },
+    {
+      "ticker": "TLN",
+      "date": "2026-05-10",
+      "entry_low": 180,
+      "entry_high": 188,
+      "stop": 168,
+      "target_st": 210,
+      "target_lt": 235,
+      "conviction": 4,
+      "risk_level": "Medium",
+      "thesis": "Nuclear + data center co-location \u2192 power scarcity premium \u2192 TLN undervalued vs CEG"
+    }
+  ]
+}

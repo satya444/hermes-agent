@@ -5,12 +5,16 @@ market_prefetch.py
 Two-pass market data pre-fetcher for stock_agents.py.
 
 Pass 1: Reddit + Google News in parallel → extract trending tickers from text
-Pass 2: Yahoo Finance prices + news for core watchlist + discovered tickers
+Pass 2: Prices + news for core watchlist + discovered tickers
+         - Individual stocks: Finnhub (quotes) + Finnhub (news)  [primary]
+         - Indexes (^GSPC etc): Yahoo Finance chart               [indexes only]
+         - Fallback for stocks if Finnhub fails: Yahoo Finance chart
 
 Stdlib only — no third-party packages required.
 """
 
 import json
+import os
 import re
 import time
 import urllib.error
@@ -18,13 +22,16 @@ import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from datetime import datetime, timezone
+from datetime import datetime, date, timedelta, timezone
 from email.utils import parsedate_to_datetime
 
 FETCH_TIMEOUT = 12
 MAX_WORKERS = 30
 
 HEADERS = {"User-Agent": "hermes-prefetch/1.0 (market research tool)"}
+
+_FINNHUB_TOKEN = os.environ.get("FINNHUB_TOKEN", "")
+_FINNHUB_BASE  = "https://finnhub.io/api/v1"
 
 CORE_WATCHLIST = [
     # Nuclear / Energy
@@ -92,7 +99,8 @@ def _fetch(url: str, timeout: int = FETCH_TIMEOUT) -> bytes:
 # Data sources
 # ---------------------------------------------------------------------------
 
-def fetch_chart(symbol: str) -> dict:
+def _fetch_yahoo_chart(symbol: str) -> dict:
+    """Yahoo Finance chart — used for indexes (^GSPC etc.) and as stock fallback."""
     encoded = urllib.parse.quote(symbol)
     url = (
         f"https://query1.finance.yahoo.com/v8/finance/chart/{encoded}"
@@ -122,10 +130,94 @@ def fetch_chart(symbol: str) -> dict:
         "w52_high":   meta.get("fiftyTwoWeekHigh"),
         "w52_low":    meta.get("fiftyTwoWeekLow"),
         "closes_5d":  closes,
+        "source":     "yahoo",
     }
 
 
-def fetch_ticker_news(symbol: str) -> list:
+def _fetch_finnhub_quote(symbol: str) -> dict:
+    """Finnhub real-time quote — primary source for individual stocks."""
+    url = f"{_FINNHUB_BASE}/quote?symbol={urllib.parse.quote(symbol)}&token={_FINNHUB_TOKEN}"
+    req = urllib.request.Request(url, headers={"Accept": "application/json"})
+    with urllib.request.urlopen(req, timeout=FETCH_TIMEOUT) as resp:
+        d = json.loads(resp.read().decode())
+    price = d.get("c", 0)
+    prev  = d.get("pc", 0)
+    change_pct = round((price / prev - 1) * 100, 2) if prev else None
+
+    # Fetch 5-day closes from Finnhub candles for trend data
+    closes_5d = []
+    try:
+        to_ts   = int(time.time())
+        from_ts = to_ts - 7 * 86400
+        curl = (
+            f"{_FINNHUB_BASE}/stock/candle?symbol={urllib.parse.quote(symbol)}"
+            f"&resolution=D&from={from_ts}&to={to_ts}&token={_FINNHUB_TOKEN}"
+        )
+        creq = urllib.request.Request(curl, headers={"Accept": "application/json"})
+        with urllib.request.urlopen(creq, timeout=FETCH_TIMEOUT) as cr:
+            cd = json.loads(cr.read().decode())
+        if cd.get("s") == "ok":
+            closes_5d = [round(c, 2) for c in cd.get("c", [])[-5:]]
+    except Exception:
+        pass
+
+    return {
+        "symbol":     symbol,
+        "name":       "",
+        "price":      price,
+        "prev_close": prev,
+        "change_pct": change_pct,
+        "day_high":   d.get("h"),
+        "day_low":    d.get("l"),
+        "volume":     None,
+        "w52_high":   d.get("h"),   # Finnhub quote doesn't include 52w; scorer will fill
+        "w52_low":    d.get("l"),
+        "closes_5d":  closes_5d,
+        "source":     "finnhub",
+    }
+
+
+def fetch_chart(symbol: str) -> dict:
+    """
+    Fetch price data for a symbol.
+    - Indexes (starting with ^): Yahoo Finance only.
+    - Stocks: Finnhub first, Yahoo as fallback.
+    """
+    if symbol.startswith("^") or not _FINNHUB_TOKEN:
+        return _fetch_yahoo_chart(symbol)
+    try:
+        return _fetch_finnhub_quote(symbol)
+    except Exception:
+        return _fetch_yahoo_chart(symbol)
+
+
+def _fetch_finnhub_news(symbol: str) -> list:
+    """Finnhub company news — structured, ticker-specific, no query collision."""
+    to_dt   = date.today()
+    from_dt = to_dt - timedelta(days=3)
+    url = (
+        f"{_FINNHUB_BASE}/company-news"
+        f"?symbol={urllib.parse.quote(symbol)}"
+        f"&from={from_dt.isoformat()}&to={to_dt.isoformat()}"
+        f"&token={_FINNHUB_TOKEN}"
+    )
+    req = urllib.request.Request(url, headers={"Accept": "application/json"})
+    with urllib.request.urlopen(req, timeout=FETCH_TIMEOUT) as resp:
+        items = json.loads(resp.read().decode())
+    now = time.time()
+    result = []
+    for n in (items or [])[:5]:
+        age_h = round((now - n.get("datetime", 0)) / 3600, 1)
+        result.append({
+            "title":     n.get("headline", ""),
+            "publisher": n.get("source", ""),
+            "age_h":     age_h,
+        })
+    return result
+
+
+def _fetch_yahoo_news(symbol: str) -> list:
+    """Yahoo Finance news search — fallback when Finnhub news fails."""
     url = (
         f"https://query2.finance.yahoo.com/v1/finance/search"
         f"?q={urllib.parse.quote(symbol)}&newsCount=5&quotesCount=0"
@@ -142,6 +234,19 @@ def fetch_ticker_news(symbol: str) -> list:
             "age_h":     age_h,
         })
     return items
+
+
+def fetch_ticker_news(symbol: str) -> list:
+    """
+    Fetch recent news for a stock ticker.
+    Finnhub first (structured, no query collisions), Yahoo as fallback.
+    """
+    if not _FINNHUB_TOKEN:
+        return _fetch_yahoo_news(symbol)
+    try:
+        return _fetch_finnhub_news(symbol)
+    except Exception:
+        return _fetch_yahoo_news(symbol)
 
 
 def fetch_reddit(subreddit: str) -> list:
@@ -352,7 +457,7 @@ def format_prefetch(data: dict) -> str:
     lines += [
         "╔══════════════════════════════════════════════════════════════╗",
         f"║  PRE-FETCHED MARKET DATA  {fetched_at:<35}║",
-        f"║  Fetched in {elapsed:.2f}s  |  Yahoo Finance · Reddit · Google News   ║",
+        f"║  Fetched in {elapsed:.2f}s  |  Finnhub · Polygon · Yahoo · Reddit      ║",
         "╚══════════════════════════════════════════════════════════════╝",
         "",
         "INSTRUCTION: Prices, volumes, news headlines, and Reddit posts below are",
@@ -404,7 +509,7 @@ def format_prefetch(data: dict) -> str:
     lines.append("")
 
     # --- News per ticker (top 2 articles, last 48h) ---
-    lines.append("── TICKER NEWS (Yahoo Finance) ─────────────────────────────────")
+    lines.append("── TICKER NEWS (Finnhub · Yahoo fallback) ──────────────────────")
     tnews = data.get("ticker_news", {})
     for sym in all_tickers:
         articles = [a for a in tnews.get(sym, []) if a.get("age_h", 999) <= 48][:2]

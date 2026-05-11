@@ -18,6 +18,15 @@ Respond in the same channel — keep replies concise and scannable for mobile.
 If the response is a full stock briefing (long), send it as-is; Telegram handles long messages.
 Never ask the user to switch to another interface.
 
+## /roundtable COMMAND — MULTI-AGENT Q&A
+When the user sends a message starting with /roundtable (e.g. "/roundtable what about the Fed meeting?"):
+1. Extract the question (everything after /roundtable)
+2. Run this shell command using your terminal tool:
+   python3 /home/hermes/.hermes/scripts/debate_agents.py --qa "<the question>"
+3. The script will call all 5 analysis agents and post each response to the Hermes Trading Desk Telegram group automatically.
+4. Reply to the user: "Asking all agents — responses are being posted to Hermes Trading Desk."
+Do NOT answer the question yourself. Always delegate to the script.
+
 ## FINANCE / STOCK WORKFLOW
 
 ### When triggered from Telegram (conversational follow-ups)

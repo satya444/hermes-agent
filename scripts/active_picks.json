@@ -1,0 +1,38 @@
+[
+  {
+    "ticker": "LEU",
+    "date": "2026-05-10",
+    "entry_low": 204,
+    "entry_high": 210,
+    "stop": 188,
+    "target_st": 235,
+    "target_lt": 244,
+    "conviction": 5,
+    "risk_level": "Medium",
+    "thesis": "Russian enrichment sanctions → US fuel-cycle reshoring → LEU direct beneficiary"
+  },
+  {
+    "ticker": "CEG",
+    "date": "2026-05-10",
+    "entry_low": 299,
+    "entry_high": 307,
+    "stop": 278,
+    "target_st": 323,
+    "target_lt": 345,
+    "conviction": 5,
+    "risk_level": "Medium",
+    "thesis": "AI power demand + nuclear baseload scarcity → cash-flowing operators outperform → CEG leads"
+  },
+  {
+    "ticker": "TLN",
+    "date": "2026-05-10",
+    "entry_low": 180,
+    "entry_high": 188,
+    "stop": 168,
+    "target_st": 210,
+    "target_lt": 235,
+    "conviction": 4,
+    "risk_level": "Medium",
+    "thesis": "Nuclear + data center co-location → power scarcity premium → TLN undervalued vs CEG"
+  }
+]

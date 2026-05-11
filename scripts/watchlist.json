@@ -4,7 +4,7 @@
     "tickers": [
       { "ticker": "OKLO", "name": "Oklo Inc",            "note": "small modular reactor developer, pre-revenue, binary catalyst risk" },
       { "ticker": "SMR",  "name": "NuScale Power",        "note": "small modular reactor, early commercial stage" },
-      { "ticker": "XE",   "name": "X-energy",             "note": "advanced reactor developer; note if not yet publicly listed" },
+      { "ticker": "XE",   "name": "X-energy",             "note": "advanced nuclear reactor developer, publicly listed" },
       { "ticker": "NXE",  "name": "NexGen Energy",        "note": "uranium developer, Athabasca Basin, pre-production" },
       { "ticker": "CEG",  "name": "Constellation Energy", "note": "largest US nuclear operator, long-term PPAs" },
       { "ticker": "VST",  "name": "Vistra Corp",          "note": "power generation: nuclear + gas, data center power exposure" },

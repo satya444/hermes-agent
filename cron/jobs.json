@@ -1,4 +1,12 @@
 {
-  "jobs": [],
-  "updated_at": "2026-05-02T05:33:18.614956-07:00"
+  "jobs": [
+    {
+      "id": "stop-monitor",
+      "schedule": "35 9 * * 1-5",
+      "command": "python3 /home/hermes/.hermes/scripts/stop_monitor.py",
+      "timezone": "America/New_York",
+      "description": "Check active picks against stop-loss and target levels at market open"
+    }
+  ],
+  "updated_at": "2026-05-10T00:00:00.000000+00:00"
 }

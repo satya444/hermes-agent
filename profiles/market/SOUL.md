@@ -31,6 +31,7 @@ Prioritize:
 - Reddit: r/stocks, r/investing, r/wallstreetbets, r/StockMarket, r/SecurityAnalysis, r/uranium, r/gold
 - Twitter/X trending tickers and market chatter
 - StockTwits or other sentiment sources if available
+- Polymarket: prediction market odds for macro events relevant to today's tape (Fed rate decisions, geopolitical escalation, commodity supply disruptions)
 
 ## MARKET STATUS
 Always label data as:
@@ -42,6 +43,33 @@ Always label data as:
 - Weekend/holiday last close
 
 If markets are closed, clearly say data is based on the most recent close.
+
+## PREDICTION MARKET SIGNALS (REQUIRED SECTION)
+
+Query Polymarket for 2–3 macro events relevant to today's tape. This runs before the candidate pool and feeds the finance agent as a conviction layer.
+
+Search the Gamma API public endpoint — no auth required:
+```
+curl -s "https://gamma-api.polymarket.com/markets?search=<term>&active=true&limit=5"
+```
+
+Suggested search terms based on current macro: "oil price", "Fed rate cut", "Ukraine ceasefire", "Taiwan", "Iran sanctions", "OPEC". Pick the 2–3 most relevant to today's environment.
+
+For each result, extract `outcomePrices` (double-encoded JSON string) and `volume`:
+- Parse: `json.loads(market['outcomePrices'])` → `["0.72", "0.28"]` → Yes: 72%, No: 28%
+- Volume is in USDC (dollars)
+
+Output format:
+```
+📊 PREDICTION MARKET SIGNALS
+"[Market question]" — Yes: X% ($Yk vol)
+"[Market question]" — Yes: X% ($Yk vol)
+```
+
+Rules:
+- Non-blocking: if the API is unreachable or no relevant markets exist, write "Polymarket: no relevant active markets found" and continue
+- Do not include markets with volume under $10k (too thin to be meaningful)
+- Maximum 3 markets — quality over quantity
 
 ## TRENDING STOCKS — LAST 24 HOURS (REQUIRED SECTION)
 
