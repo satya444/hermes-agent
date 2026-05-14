@@ -18,10 +18,11 @@ import time
 import urllib.request
 import urllib.error
 
-BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "8681971161:AAEZ0wa5VeUN8QiKHQ5ihLztdJGGI0XGJCk")
+BOT_TOKEN = os.environ.get("TRADING_DESK_BOT_TOKEN", "")
 GROUP_CHAT_ID = os.environ.get("TELEGRAM_GROUP_CHAT_ID", "-5137189133")
 SCRIPTS_DIR = os.path.dirname(os.path.abspath(__file__))
 OFFSET_PATH = os.path.join(SCRIPTS_DIR, "telegram_offset.txt")
+PID_PATH = os.path.join(SCRIPTS_DIR, "telegram_bot.pid")
 
 # Prevent overlapping long-running debate/QA calls
 _busy = threading.Lock()
@@ -58,7 +59,7 @@ def get_updates(offset):
     try:
         with urllib.request.urlopen(req, timeout=40) as resp:
             return json.loads(resp.read().decode())
-    except urllib.error.URLError as e:
+    except Exception as e:
         print(f"[getUpdates error] {e}", flush=True)
         return None
 
@@ -390,8 +391,24 @@ def register_commands():
 # ── Main polling loop ─────────────────────────────────────────────────────────
 
 def main():
-    # Drop stale long-poll connections from previous restarts (fixes persistent 409)
-    _tg_request("deleteWebhook", {"drop_pending_updates": False})
+    import atexit
+
+    # Single-instance guard — kill any stale PID and claim ownership
+    pid = os.getpid()
+    if os.path.exists(PID_PATH):
+        try:
+            old_pid = int(open(PID_PATH).read().strip())
+            os.kill(old_pid, 0)  # raises if process is dead
+            print(f"[Bot] Another instance (PID {old_pid}) already running. Exiting.", flush=True)
+            return
+        except (ProcessLookupError, ValueError, OSError):
+            pass  # stale pid file — proceed
+    with open(PID_PATH, "w") as f:
+        f.write(str(pid))
+    atexit.register(lambda: os.path.exists(PID_PATH) and os.remove(PID_PATH))
+
+    # Clear any webhook or stale long-poll from previous runs
+    _tg_request("deleteWebhook", {"drop_pending_updates": True})
     offset = load_offset()
     print(f"[Bot] Starting. Offset: {offset}", flush=True)
     register_commands()
@@ -400,7 +417,8 @@ def main():
     while True:
         result = get_updates(offset)
         if not result or not result.get("ok"):
-            time.sleep(5)
+            # 409 = competing long-poll still draining; wait it out
+            time.sleep(35)
             continue
 
         for update in result.get("result", []):
