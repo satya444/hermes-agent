@@ -15,7 +15,7 @@ import datetime
 import re
 import threading
 
-BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "8681971161:AAEZ0wa5VeUN8QiKHQ5ihLztdJGGI0XGJCk")
+BOT_TOKEN = os.environ.get("TRADING_DESK_BOT_TOKEN", "")
 GROUP_CHAT_ID = os.environ.get("TELEGRAM_GROUP_CHAT_ID", "-5137189133")
 API_KEY = "local-hermes-key"
 MAX_TG_CHARS = 4000

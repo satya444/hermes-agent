@@ -34,7 +34,7 @@ def _load_env():
 
 _load_env()
 
-BOT_TOKEN     = os.environ.get("TELEGRAM_BOT_TOKEN", "8681971161:AAEZ0wa5VeUN8QiKHQ5ihLztdJGGI0XGJCk")
+BOT_TOKEN     = os.environ.get("TELEGRAM_BOT_TOKEN", "")
 GROUP_CHAT_ID = os.environ.get("TELEGRAM_GROUP_CHAT_ID", "-5137189133")
 FINNHUB_TOKEN = os.environ.get("FINNHUB_TOKEN", "")
 
